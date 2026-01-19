@@ -14,7 +14,7 @@ export class PestsellerService {
 
 
 getPestsellerData():Observable<any>{
-    return this.http.get(`${environment.baseUrl}api/v1/best-seller`);
+  return this.http.get(`${environment.baseUrl}api/v1/best-seller`);
   }
 
 getAllProducts():Observable<popularItems>{

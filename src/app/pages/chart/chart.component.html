@@ -1,6 +1,6 @@
-<section class="px-4 sm:px-6 md:px-8 lg:px-12 py-12 sm:py-16 md:py-20 bg-white" 
+<section class="px-4 sm:px-6 md:px-8  py-12 sm:py-16 md:py-20 bg-white" 
          [dir]="isRTL() ? 'rtl' : 'ltr'">
-  <div class="max-w-7xl mx-auto flex flex-col xl:flex-row gap-6 md:gap-8 lg:gap-10">
+  <div class="max-w-9xl mx-auto flex flex-col xl:flex-row gap-6 md:gap-8 lg:gap-10">
 
     <!-- Left: Cart Table OR Empty Block -->
     <div class="flex-1 w-full">
@@ -13,7 +13,7 @@
                  [class.justify-end]="!isRTL()"
                  [class.justify-start]="isRTL()">
               <button (click)="clearUserCart()"
-                class="bg-pink-500 text-white text-xs sm:text-sm rounded-2xl py-2.5 sm:py-3 px-4 sm:px-6 hover:bg-pink-600 transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2 transform hover:scale-105"
+                class="bg-pink-500 text-white text-xs sm:text-sm rounded-[2rem] py-2.5 sm:py-3 px-4 sm:px-6 hover:bg-pink-600 transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2 transform hover:scale-105"
                 [class.flex-row-reverse]="isRTL()">
                 <i class="fas fa-trash-alt text-sm"></i>
                 <span class="hidden sm:inline">{{ 'CLEAR_CART' | translate }}</span>
@@ -22,7 +22,7 @@
             </div>
 
             <!-- Desktop Table -->
-            <div class="hidden lg:block">
+            <div class=" lg:block">
               <table class="w-full border-separate border-spacing-x-2 xl:border-spacing-x-6 border-spacing-y-4 min-w-[700px]"
                      [class.text-left]="!isRTL()"
                      [class.text-right]="isRTL()">
@@ -43,7 +43,7 @@
                         <div class="flex items-center justify-center">
                           <img [src]="product.product.imgCover" 
                                [alt]="'PRODUCT_IMAGE' | translate" 
-                               class="w-16 xl:w-20 h-16 xl:h-20 object-cover rounded-lg shadow-sm" />
+                               class="w-16 xl:w-20 h-16 xl:h-20 object-cover rounded-[1rem] shadow-sm" />
                         </div>
                       </td>
                       <td class="p-4 text-center align-middle">
@@ -58,12 +58,12 @@
                              [class.flex-row-reverse]="isRTL()">
                           <button (click)="updateProductQuantity(product.product._id, product.quantity - 1)" 
                                   [disabled]="product.quantity <= 1" 
-                                  class="w-7 h-7 rounded-full bg-pink-100 text-pink-500 text-lg font-bold flex items-center justify-center hover:bg-pink-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                  class="w-7 h-7 rounded-[50%] bg-pink-100 text-pink-500 text-lg font-bold flex items-center justify-center hover:bg-pink-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                   [attr.aria-label]="'DECREASE_QUANTITY' | translate">–</button>
                           <span class="font-medium text-gray-800 px-2 text-sm xl:text-base">{{ product.quantity }}</span>
                           <button (click)="updateProductQuantity(product.product._id, product.quantity + 1)"  
                                   [disabled]="product.quantity >= product.product.quantity" 
-                                  class="w-7 h-7 rounded-full bg-pink-100 text-pink-500 text-lg font-bold flex items-center justify-center hover:bg-pink-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                  class="w-7 h-7 rounded-[50%] bg-pink-100 text-pink-500 text-lg font-bold flex items-center justify-center hover:bg-pink-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                   [attr.aria-label]="'INCREASE_QUANTITY' | translate">+</button>
                         </div>
                       </td>
@@ -147,19 +147,16 @@
               <input 
                 type="text"
                 [placeholder]="'COUPON_PLACEHOLDER' | translate"
-                class="border border-gray-200 rounded-2xl py-3 px-4 flex-1 min-w-0 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-pink-300 text-sm transition-all shadow-inner"
+                class="border border-gray-200 rounded-[2rem] py-3 px-4 flex-1 min-w-0 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-pink-300 text-sm transition-all shadow-inner"
                 [class.text-right]="isRTL()"
+                
               />
-              <button class="bg-pink-500 text-white text-sm rounded-2xl py-3 px-6 hover:bg-pink-600 transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105 whitespace-nowrap flex items-center gap-2"
+              <button class="bg-pink-500 text-white text-sm rounded-[2rem] py-3 px-6 hover:bg-pink-600 transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105 whitespace-nowrap flex items-center gap-2"
                       [class.flex-row-reverse]="isRTL()">
                 <span>{{ 'APPLY_COUPON' | translate }}</span>
                 <i class="fas" [class.fa-arrow-right]="!isRTL()" [class.fa-arrow-left]="isRTL()"></i>
               </button>
-              <button class="bg-pink-100 text-pink-500 text-sm rounded-2xl py-3 px-6 hover:bg-pink-200 transition-all duration-300 whitespace-nowrap flex items-center gap-2"
-                      [class.flex-row-reverse]="isRTL()">
-                <i class="fas" [class.fa-arrow-left]="!isRTL()" [class.fa-arrow-right]="isRTL()"></i>
-                <span>{{ 'CONTINUE_SHOPPING' | translate }}</span>
-              </button>
+              
             </div>
           </div>
 
@@ -189,7 +186,7 @@
     </div>
 
     <!-- Right: Cart Summary -->
-    <div class="w-full max-w-sm xl:max-w-[330px] xl:min-w-[280px] mx-auto xl:mx-0 bg-pink-50 rounded-3xl p-6 lg:p-7 flex flex-col justify-between h-fit shadow-lg border border-pink-100"
+    <div class="w-full max-w-sm xl:max-w-[330px] xl:min-w-[280px] mx-auto xl:mx-0 bg-pink-50 rounded-[2rem] p-6 lg:p-7 flex flex-col justify-between h-fit shadow-lg border border-pink-100"
          [class.text-right]="isRTL()">
       <h2 class="text-lg font-bold text-gray-800 mb-6 text-center">{{ 'CART_SUMMARY' | translate }}</h2>
       
@@ -214,7 +211,7 @@
 
       <button 
         routerLink="/shippingaddress" 
-        class="group w-full bg-pink-500 text-white rounded-3xl py-3 sm:py-4 px-6 font-medium 
+        class="group w-full bg-pink-500 text-white rounded-[2rem] py-3 sm:py-4 px-6 font-medium 
                hover:bg-pink-600 hover:shadow-xl 
                transform transition-all duration-300 ease-in-out 
                hover:scale-105 active:scale-95

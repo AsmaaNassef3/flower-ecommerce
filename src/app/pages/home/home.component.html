@@ -2,41 +2,25 @@
   <div class="container mx-auto px-2">
     
     <!-- FIRST SECTION: Category Cards -->
-    <div class=" grid-cols-2 hidden  md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
-      @for (category of reversedCategories | slice:0:4; track $index) {
-        <div class="bg-[#FEEDF7] rounded-[20px] p-3 md:p-4 flex items-center gap-2 md:gap-3 md:hidden" 
-             [class.flex-row-reverse]="isRTL()">
-          <!-- Icon circle -->
-          <div class="bg-[#ec4899] rounded-[50%] text-white w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 flex items-center justify-center flex-shrink-0">
-            <img [src]="category.image" class="w-5 sm:w-6 md:w-8 lg:w-10 filter brightness-0 invert" [alt]="category.name" />
-          </div>
-          <!-- Text -->
-          <div class="flex flex-col min-w-0 flex-1" [class.text-right]="isRTL()">
-            <h1 class="text-[#160E4B] text-xs sm:text-sm md:text-base font-medium truncate">{{ category.name }}</h1>
-            <h3 class="text-[#757F95] text-xs sm:text-xs md:text-sm truncate">{{ category.productsCount }} {{ 'ITEMS' | translate }}</h3>
-          </div>
-        </div>
-      }
-      
-      <!-- Full list for medium+ screens -->
+     <!-- Category Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
       @for (category of reversedCategories; track $index) {
-        <div class="bg-[#FEEDF7] rounded-[20px] p-3 md:p-4 flex items-center gap-2 md:gap-3 hidden md:flex" 
-             [class.flex-row-reverse]="isRTL()">
+        <div class="bg-[#FEEDF7] rounded-[1.5rem] p-3 flex items-center gap-2">
           <!-- Icon circle -->
-          <div class="bg-[#ec4899] rounded-[50%] text-white w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 flex items-center justify-center flex-shrink-0">
-            <img [src]="category.image" class="w-5 sm:w-6 md:w-8 lg:w-10 filter brightness-0 invert" [alt]="category.name" />
+          <div class="bg-[#ec4899] rounded-[50%] text-white w-[70px] h-[70px] sm:w-[80px] sm:h-[80px] md:w-[90px] md:h-[90px] rounded-full flex items-center justify-center">
+            <img [src]="category.image" class="w-[30px] sm:w-[35px] md:w-[40px] filter brightness-0 invert" [alt]="category.name" />
           </div>
           <!-- Text -->
-          <div class="flex flex-col min-w-0 flex-1" [class.text-right]="isRTL()">
-            <h1 class="text-[#160E4B] text-xs sm:text-sm md:text-base font-medium truncate">{{ category.name }}</h1>
-            <h3 class="text-[#757F95] text-xs sm:text-xs md:text-sm truncate">{{ category.productsCount }} {{ 'ITEMS' | translate }}</h3>
+          <div class="flex flex-col">
+            <h1 class="text-[#160E4B] text-sm sm:text-base whitespace-nowrap">{{ category.name }}</h1>
+            <h3 class="text-[#757F95] text-xs sm:text-sm whitespace-nowrap">{{ category.productsCount }} items</h3>
           </div>
         </div>
       }
     </div>
 
     <!-- SECOND SECTION: Carousel -->
-    <div class=" md:mt-20 hidden md:block">
+    <div class=" md:mt-10 hidden md:block">
       <div class="flex w-full h-80 md:h-96 lg:h-[420px] gap-3 md:gap-6 rounded-[20px] flex-col md:flex-row" 
            [class.md:flex-row-reverse]="isRTL()">
         <div class="relative w-full md:w-1/4 lg:w-1/5 h-40 md:h-full flex-shrink-0">
@@ -75,7 +59,7 @@
     <!-- Rest of the component with similar translation patterns... -->
 
     <!-- Owl Carousel with RTL Support -->
-    <div class="mx-auto px-4 md:py-7 md:mt-10 flex flex-col lg:flex-row gap-6 lg:gap-8 items-start" 
+    <div class="mx-auto px-4 md:py-7 md:mt-5 flex flex-col lg:flex-row gap-6 lg:gap-8 items-start" 
          [class.lg:flex-row-reverse]="isRTL()">
       <!-- Left Static Content -->
       <div class="w-full lg:w-1/4 mb-8 lg:mb-0" [class.text-right]="isRTL()">
@@ -140,8 +124,8 @@
                     {{ product.price }} {{ 'CURRENCY' | translate }}
                   </span>
                 </div>
-                
-                <!-- Rating with YELLOW stars -->
+                 <div class="flex items-center justify-between mt-auto">
+  <!-- Rating with YELLOW stars -->
                 <div class="flex gap-1 items-center mt-auto" 
                      [class.flex-row-reverse]="isRTL()" 
                      [class.justify-end]="isRTL()">
@@ -158,6 +142,14 @@
                     {{ product.rateAvg.toFixed(1) }}
                   </span>
                 </div>
+
+                 <!-- Purple lock button -->
+  <button
+    class="w-10 h-10 rounded-[50%] bg-purple-600/90 hover:bg-purple-700 flex items-center justify-center shadow-lg transition-all duration-300">
+    <i class="fas fa-lock text-white text-xl"></i>
+  </button>
+                 </div>
+              
               </div>
             </div>
           </ng-template>
@@ -166,18 +158,17 @@
     </div>
 
     <!-- Popular Items Section -->
-    <h1 class="text-2xl pb-3 lg:text-3xl font-bold mb-4 text-gray-900" [class.text-right]="isRTL()">
+    <h1 class="text-2xl pb-3 lg:text-3xl font-bold mb-2 text-gray-900" [class.text-right]="isRTL()">
       {{ 'POPULAR' | translate }}<span class="text-pink-600">{{ 'ITEMS' | translate }}..</span>
     </h1>
 
     <section>
-      @if (filteredProducts().length > 0) {
+      @if (filteredProducts().length > 0){
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           @for (product of filteredProducts(); track product._id) {
             <div class="bg-white rounded-2xl shadow-lg overflow-hidden w-full h-[440px] max-w-[320px] mx-auto 
                        flex flex-col group transition-all duration-500 ease-in-out 
                        hover:scale-105 hover:shadow-2xl hover:-translate-y-2 relative">
-
               <!-- Stock Badge -->
               <span class="absolute top-4 z-10 text-xs font-bold px-3 py-1 rounded-full shadow-sm animate-fade-in"
                     [class.left-4]="!isRTL()" 
@@ -235,8 +226,8 @@
                     {{ product.price }} {{ 'CURRENCY' | translate }}
                   </span>
                 </div>
-
-                <!-- Rating -->
+<div class="flex items-center pb-2 justify-between mt-auto">
+    <!-- Rating -->
                 <div class="flex gap-1 items-center mb-4" 
                      [class.flex-row-reverse]="isRTL()" 
                      [class.justify-end]="isRTL()">
@@ -253,6 +244,14 @@
                     {{ product.rateAvg.toFixed(1) }}
                   </span>
                 </div>
+
+                 <!-- Purple lock button -->
+  <button
+    class="w-10 h-10 rounded-[50%] bg-purple-600/90 hover:bg-purple-700 flex items-center justify-center shadow-lg transition-all duration-300">
+    <i class="fas fa-lock text-white text-xl"></i>
+  </button>
+</div>
+            
 
                 <!-- Add to Cart Button -->
                 <button (click)="AddToCart(product._id, 1)"
@@ -272,7 +271,98 @@
 
     <!-- Rest of your existing components with similar translation patterns -->
     <app-lyers></app-lyers>
+
+    <section class="  md:px-8  bg-white">
+  <div class="text-center mb-10">
+    <span class="text-pink-500 font-bold uppercase tracking-widest text-sm">Our Gallery</span>
+    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2">
+      Let's Check Our <span class="text-purple-600">Photo Gallery</span>
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+    <div class="overflow-hidden rounded-2xl">
+      <img src="/images/Frame 75.png" alt="Gallery 1" class="w-full h-full object-cover">
+    </div>
+    <div class="overflow-hidden rounded-2xl">
+      <img src="/images/Frame 76.png" alt="Gallery 2" class="w-full h-full object-cover">
+    </div>
+    <div class="overflow-hidden rounded-2xl">
+      <img src="/images/Frame 74.png" alt="Gallery 3" class="w-full h-full object-cover">
+    </div>
+    
+
+    <div class="col-span-2 overflow-hidden rounded-2xl">
+      <img src="/images/Frame 77.png" alt="Gallery 4" class="w-full h-full object-cover">
+    </div>
+
+    <div class="overflow-hidden rounded-2xl">
+      <img src="/images/Frame 78.png" alt="Gallery 5" class="w-full h-full object-cover">
+    </div>
+  </div>
+</section>
     <app-customer></app-customer>
+
+
+             <!-- Main Container with Pink Background -->
+        <div class="bg-[#FEEDF7] rounded-[20px] sm:rounded-[25px] lg:rounded-[30px] lg:my-8 sm:py-10 md:py-12 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+            
+             <!-- Header Text -->
+            <div class="text-center mb-2 sm:mb-2 md:mb-2 lg:mb-4">
+                <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-4xl xl:text-4xl font-bold text-gray-900 leading-tight">
+                    Trusted By Over <span class="bg-gradient-to-r from-pink-500 to-pink-600 bg-clip-text text-transparent">4.5k+</span> Companies
+                </h2>
+            </div>
+
+            <!-- Logos Grid with Icons -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 sm:gap-10 md:gap-12 lg:gap-14 xl:gap-16 items-center justify-items-center">
+                
+                <!-- Logo 1 -->
+                <div class="flex items-center justify-center w-full h-24 sm:h-28 md:h-32 lg:h-36 hover:scale-110 transition-transform duration-300">
+                    <img src="/images/image 36.png" 
+                         alt="Company Logo 1" 
+                         class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
+                </div>
+                   
+                <!-- Logo 2 -->
+                <div class="flex items-center justify-center w-full h-24 sm:h-28 md:h-32 lg:h-36 hover:scale-110 transition-transform duration-300">
+                    <img src="/images/image 37.png" 
+                         alt="Company Logo 2" 
+                         class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
+                </div>
+                   
+                <!-- Logo 3 -->
+                <div class="flex items-center justify-center w-full h-24 sm:h-28 md:h-32 lg:h-36 hover:scale-110 transition-transform duration-300">
+                    <img src="/images/image 38.png" 
+                         alt="Company Logo 3" 
+                         class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
+                </div>
+             
+                <!-- Logo 4 -->
+                <div class="flex items-center justify-center w-full h-24 sm:h-28 md:h-32 lg:h-36 hover:scale-110 transition-transform duration-300">
+                    <img src="/images/image 39.png" 
+                         alt="Company Logo 4" 
+                         class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
+                </div> 
+                
+                <!-- Logo 5 -->
+                <div class="flex items-center justify-center w-full h-24 sm:h-28 md:h-32 lg:h-36 hover:scale-110 transition-transform duration-300">
+                    <img src="/images/image 40.png" 
+                         alt="Company Logo 5" 
+                         class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
+                </div>
+                
+                <!-- Logo 6 -->      
+                <div class="flex items-center justify-center w-full h-24 sm:h-28 md:h-32 lg:h-36 hover:scale-110 transition-transform duration-300">
+                    <img src="/images/image 41.png" 
+                         alt="Company Logo 6" 
+                         class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
+                </div>
+                
+            </div>
+            
+            
+        </div>
 
     <!-- Continue with other sections... -->
   </div>

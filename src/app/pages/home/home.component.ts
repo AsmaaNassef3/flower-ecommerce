@@ -102,6 +102,7 @@ export class HomeComponent implements OnInit {
     });
   }
 
+  
   getAllPestsellerData() {
     this.pestsellerService.getPestsellerData().subscribe({
       next: (res) => {    

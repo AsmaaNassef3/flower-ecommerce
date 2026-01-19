@@ -1,4 +1,4 @@
-<nav class="bg-white shadow-lg rounded-3xl mx-auto w-full max-w-7xl relative z-50 transition-all duration-300"
+<nav class="bg-white shadow-lg rounded-3xl mx-auto w-full lg:px-3 relative z-50 transition-all duration-300"
      [class.rtl]="isRTL()"
      [dir]="isRTL() ? 'rtl' : 'ltr'">
   
@@ -92,7 +92,7 @@
           <!-- Login button -->
           <button 
             (click)="openModal()"
-            class="flex items-center space-x-2 px-4 py-2 bg-pink-600 text-white rounded-xl hover:bg-pink-700 transition-all duration-200 font-medium shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2"
+            class="flex items-center space-x-2 px-4 py-2 bg-pink-600 text-white rounded-[3px] hover:bg-pink-700 transition-all duration-200 font-medium shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2"
             [class.space-x-reverse]="isRTL()">
             <i class="fas fa-sign-in-alt text-sm flex-shrink-0"></i>
             <span class="hidden sm:inline">{{ 'LOGIN' | translate }}</span>
@@ -104,9 +104,20 @@
             <!-- Search button -->
             <button 
               (click)="toggleSearch()" 
-              class="p-2 text-gray-600 hover:text-pink-600 hover:bg-pink-50 rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-pink-500"
+              class="p-2 text-gray-600 hover:text-pink-600 hover:bg-pink-50 rounded-[2rem] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-pink-500"
               [attr.aria-label]="'SEARCH' | translate">
               <i class="fas fa-search text-lg"></i>
+            </button>
+
+
+
+               
+            <!-- statistics button -->
+            <button 
+               routerLink="/statistics"
+              class="p-2 text-gray-600 hover:text-pink-600 hover:bg-pink-50 rounded-[2rem] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-pink-500"
+              [attr.aria-label]="'STATISTICS' | translate">
+             <i class="fa-solid fa-chart-area"></i>
             </button>
 
             <!-- Cart button -->
@@ -226,7 +237,7 @@
           [placeholder]="'SEARCH_PLACEHOLDER' | translate"
           (input)="onSearch($event)"
           autocomplete="off"
-          class="w-full h-14 sm:h-16 lg:h-20 px-6 pr-16 bg-white rounded-2xl sm:rounded-3xl text-lg sm:text-xl font-medium text-gray-800 placeholder-gray-400 shadow-2xl focus:outline-none focus:ring-4 focus:ring-pink-500/30 transition-all duration-200"
+          class="w-full h-14 sm:h-16 lg:h-20 px-6 pr-16 bg-white rounded-[2rem] sm:rounded-3xl text-lg sm:text-xl font-medium text-gray-800 placeholder-gray-400 shadow-2xl focus:outline-none focus:ring-4 focus:ring-pink-500/30 transition-all duration-200"
           [class.pr-6]="isRTL()" 
           [class.pl-16]="isRTL()"
           [attr.dir]="isRTL() ? 'rtl' : 'ltr'"
